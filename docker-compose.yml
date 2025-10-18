@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./stock-predictor-backend
+    container_name: stock-predictor-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import sys,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/'); sys.exit(0 if r.getcode()==200 else 1)\" || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build: ./stock-track-dashboard
+    container_name: stock-track-dashboard
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
