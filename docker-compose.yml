@@ -11,6 +11,20 @@ services:
       timeout: 3s
       retries: 5
 
+  lstm-predictor:
+    build: ./stock-predictor-lstm-multistoc
+    container_name: stock-predictor-lstm
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./stock-predictor-lstm-multistoc/models:/app/models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import sys,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/'); sys.exit(0 if r.getcode()==200 else 1)\" || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   frontend:
     build: ./stock-track-dashboard
     container_name: stock-track-dashboard

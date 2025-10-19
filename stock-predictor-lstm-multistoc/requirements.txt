@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+yfinance
+pandas
+numpy
+scikit-learn
+torch
+joblib
+backtrader
+matplotlib
+ta
+requests

@@ -22,6 +22,57 @@ export const marketAPI = {
     const res = await retryWithBackoff(fn)
     return res.data
   },
+  async getIndicators(symbol: string, period = '3mo', interval = '1d') {
+    const fn = () => getApiInstance().get(`/indicators/${symbol}`, { params: { period, interval } })
+    const res = await retryWithBackoff(fn)
+    return res.data
+  },
+  async getSignals(symbol: string) {
+    const fn = () => getApiInstance().get(`/signals/${symbol}`)
+    const res = await retryWithBackoff(fn)
+    return res.data
+  },
+}
+
+export const lstmAPI = {
+  async trainModel(data: {
+    tickers: string[]
+    start_date: string
+    end_date: string
+    window?: number
+    epochs?: number
+    batch_size?: number
+  }) {
+    const fn = () => getApiInstance().post('/lstm/train', data)
+    const res = await retryWithBackoff(fn)
+    return res.data
+  },
+  async predict(data: {
+    tickers: string[]
+    horizon?: number
+    window?: number
+  }) {
+    const fn = () => getApiInstance().post('/lstm/predict', data)
+    const res = await retryWithBackoff(fn)
+    return res.data
+  },
+  async backtest(data: {
+    tickers: string[]
+    start_date: string
+    end_date: string
+    initial_cash?: number
+    threshold?: number
+    window?: number
+  }) {
+    const fn = () => getApiInstance().post('/lstm/backtest', data)
+    const res = await retryWithBackoff(fn)
+    return res.data
+  },
+  async healthCheck() {
+    const fn = () => getApiInstance().get('/lstm/health')
+    const res = await retryWithBackoff(fn)
+    return res.data
+  },
 }
 
 export default getApiInstance

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import history, indicators, signals, market_overview
+from app.routers import history, indicators, signals, market_overview, lstm
 
 app = FastAPI(
     title="Stock Predictor Backend",
@@ -24,6 +24,7 @@ app.include_router(history.router, prefix="/api")
 app.include_router(indicators.router, prefix="/api")
 app.include_router(signals.router, prefix="/api")
 app.include_router(market_overview.router, prefix="/api")
+app.include_router(lstm.router, prefix="/api")
 
 @app.get("/")
 def root():
